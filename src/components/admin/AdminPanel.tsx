@@ -294,21 +294,35 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 ) : (
                   <div className="space-y-3">
                     {todayAttendances.map(att => (
-                      <div key={att.id} className="flex items-center justify-between p-3.5 bg-slate-800/50 rounded-xl border border-slate-700/50">
-                        <div className="flex items-center gap-3">
-                          {att.checkInPhotoUrl ? (
-                            <img src={att.checkInPhotoUrl} alt="Selfie" className="w-12 h-12 rounded-xl object-cover border border-indigo-500/30" />
-                          ) : (
-                            <div className="w-12 h-12 rounded-xl bg-slate-700 flex items-center justify-center text-slate-300 font-bold">
-                              {att.employeeName.charAt(0)}
+                      <div key={att.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-slate-800/50 rounded-2xl border border-slate-700/50 gap-4">
+                        <div className="flex items-center gap-4">
+                          <div className="flex items-center gap-2">
+                            <div>
+                              <span className="text-[10px] text-emerald-400 font-semibold block mb-1">IN Selfie</span>
+                              {att.checkInPhotoUrl ? (
+                                <img src={att.checkInPhotoUrl} alt="Check-In" className="w-12 h-12 rounded-xl object-cover border border-emerald-500/40 shadow" />
+                              ) : (
+                                <div className="w-12 h-12 rounded-xl bg-slate-700 flex items-center justify-center text-slate-300 font-bold">-</div>
+                              )}
                             </div>
-                          )}
+                            <div>
+                              <span className="text-[10px] text-indigo-400 font-semibold block mb-1">OUT Selfie</span>
+                              {att.checkOutPhotoUrl ? (
+                                <img src={att.checkOutPhotoUrl} alt="Check-Out" className="w-12 h-12 rounded-xl object-cover border border-indigo-500/40 shadow" />
+                              ) : (
+                                <div className="w-12 h-12 rounded-xl bg-slate-800/80 flex items-center justify-center text-slate-500 text-[10px] text-center p-1">Belum Out</div>
+                              )}
+                            </div>
+                          </div>
                           <div>
                             <div className="text-sm font-semibold text-white">{att.employeeName}</div>
-                            <div className="text-xs text-slate-400">Check-in pukul {att.checkInTime} • {att.date}</div>
+                            <div className="text-xs text-slate-300 mt-0.5">
+                              Masuk: <strong className="text-emerald-400">{att.checkInTime || '-'}</strong> {att.checkOutTime ? `• Pulang: ${att.checkOutTime}` : '• Belum Pulang'}
+                            </div>
+                            <div className="text-[11px] text-slate-400 mt-0.5">{att.date}</div>
                           </div>
                         </div>
-                        <span className="px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs font-medium rounded-full border border-emerald-500/30">
+                        <span className="px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs font-medium rounded-full border border-emerald-500/30 text-center">
                           {att.status}
                         </span>
                       </div>
@@ -524,8 +538,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       <tr className="border-b border-slate-800 text-xs text-slate-400 bg-slate-900/80">
                         <th className="p-4 font-medium">Tanggal</th>
                         <th className="p-4 font-medium">Karyawan</th>
-                        <th className="p-4 font-medium">Foto Selfie</th>
-                        <th className="p-4 font-medium">Check-In</th>
+                        <th className="p-4 font-medium">Selfie Masuk (In)</th>
+                        <th className="p-4 font-medium">Selfie Pulang (Out)</th>
+                        <th className="p-4 font-medium">Jam Masuk / Pulang</th>
                         <th className="p-4 font-medium">Status</th>
                         <th className="p-4 font-medium">Gaji Harian</th>
                       </tr>
@@ -533,7 +548,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     <tbody className="divide-y divide-slate-800 text-sm">
                       {attendances.length === 0 ? (
                         <tr>
-                          <td colSpan={6} className="p-8 text-center text-slate-400">Belum ada data kehadiran.</td>
+                          <td colSpan={7} className="p-8 text-center text-slate-400">Belum ada data kehadiran.</td>
                         </tr>
                       ) : (
                         attendances.map(att => (
@@ -542,12 +557,22 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             <td className="p-4 text-slate-300">{att.employeeName}</td>
                             <td className="p-4">
                               {att.checkInPhotoUrl ? (
-                                <img src={att.checkInPhotoUrl} alt="Selfie" className="w-10 h-10 rounded-xl object-cover border border-indigo-500/30" />
+                                <img src={att.checkInPhotoUrl} alt="Check-In" className="w-11 h-11 rounded-xl object-cover border border-emerald-500/40 shadow" title="Foto Check-In" />
                               ) : (
-                                <span className="text-slate-500 text-xs">Tidak ada foto</span>
+                                <span className="text-slate-500 text-xs">-</span>
                               )}
                             </td>
-                            <td className="p-4 text-slate-300">{att.checkInTime || '-'}</td>
+                            <td className="p-4">
+                              {att.checkOutPhotoUrl ? (
+                                <img src={att.checkOutPhotoUrl} alt="Check-Out" className="w-11 h-11 rounded-xl object-cover border border-indigo-500/40 shadow" title="Foto Check-Out" />
+                              ) : (
+                                <span className="text-slate-500 text-xs">Belum Check-Out</span>
+                              )}
+                            </td>
+                            <td className="p-4 text-slate-300 text-xs space-y-0.5">
+                              <div className="text-emerald-400 font-medium">In: {att.checkInTime || '-'}</div>
+                              <div className="text-indigo-400 font-medium">Out: {att.checkOutTime || '-'}</div>
+                            </td>
                             <td className="p-4">
                               <span className="px-2.5 py-1 text-xs font-medium rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                                 {att.status}
