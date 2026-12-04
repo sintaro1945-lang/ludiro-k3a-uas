@@ -118,7 +118,7 @@ export const Login: React.FC<LoginProps> = ({ employees, positions, onLogin }) =
           <div className="w-16 h-16 bg-gradient-to-tr from-indigo-600 to-blue-500 rounded-2xl mx-auto flex items-center justify-center shadow-lg shadow-indigo-500/30 mb-3 text-white">
             <Building2 className="w-8 h-8" />
           </div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">HRM Nusantara</h1>
+          <h1 className="text-2xl font-bold text-white tracking-tight">Chika Cantik</h1>
           <p className="text-slate-400 text-xs mt-1">Sistem Manajemen SDM & PWA Seluler</p>
         </div>
 

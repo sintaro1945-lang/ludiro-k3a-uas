@@ -1,5 +1,5 @@
 {
-  "name": "HRM Nusantara - Human Resource Management",
+  "name": "Chika Cantik - HRM & Mobile PWA",
   "description": "Aplikasi HRM lengkap dengan panel backoffice admin/manajer dan PWA seluler karyawan untuk absensi selfie check-in/out, pengajuan cuti, manajemen jabatan, jam kerja, dan payroll harian.",
   "requestFramePermissions": ["camera"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

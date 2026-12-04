@@ -133,7 +133,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           </div>
           <div>
             <h1 className="text-lg font-bold text-white flex items-center gap-2">
-              HRM Nusantara Backoffice
+              Chika Cantik Backoffice
             </h1>
             <p className="text-xs text-slate-400">Panel Kontrol Administrator & Manajer</p>
           </div>
