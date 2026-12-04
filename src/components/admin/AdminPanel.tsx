@@ -50,6 +50,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [positionForm, setPositionForm] = useState({ name: '', department: '', description: '' });
 
   const [searchTerm, setSearchTerm] = useState('');
+  const [selectedPhoto, setSelectedPhoto] = useState<{
+    url: string;
+    title: string;
+    employeeName: string;
+    time?: string;
+    date?: string;
+  } | null>(null);
 
   // Handle Employee Save
   const handleSaveEmployee = async (e: React.FormEvent) => {
@@ -300,7 +307,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             <div>
                               <span className="text-[10px] text-emerald-400 font-semibold block mb-1">IN Selfie</span>
                               {att.checkInPhotoUrl ? (
-                                <img src={att.checkInPhotoUrl} alt="Check-In" className="w-12 h-12 rounded-xl object-cover border border-emerald-500/40 shadow" />
+                                <img
+                                  src={att.checkInPhotoUrl}
+                                  alt="Check-In"
+                                  onClick={() => setSelectedPhoto({ url: att.checkInPhotoUrl!, title: 'Selfie Check-In (Masuk)', employeeName: att.employeeName, time: att.checkInTime, date: att.date })}
+                                  className="w-12 h-12 rounded-xl object-cover border border-emerald-500/40 shadow cursor-pointer hover:scale-105 hover:ring-2 hover:ring-emerald-400 transition"
+                                  title="Klik untuk memperbesar foto"
+                                />
                               ) : (
                                 <div className="w-12 h-12 rounded-xl bg-slate-700 flex items-center justify-center text-slate-300 font-bold">-</div>
                               )}
@@ -308,7 +321,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             <div>
                               <span className="text-[10px] text-indigo-400 font-semibold block mb-1">OUT Selfie</span>
                               {att.checkOutPhotoUrl ? (
-                                <img src={att.checkOutPhotoUrl} alt="Check-Out" className="w-12 h-12 rounded-xl object-cover border border-indigo-500/40 shadow" />
+                                <img
+                                  src={att.checkOutPhotoUrl}
+                                  alt="Check-Out"
+                                  onClick={() => setSelectedPhoto({ url: att.checkOutPhotoUrl!, title: 'Selfie Check-Out (Pulang)', employeeName: att.employeeName, time: att.checkOutTime, date: att.date })}
+                                  className="w-12 h-12 rounded-xl object-cover border border-indigo-500/40 shadow cursor-pointer hover:scale-105 hover:ring-2 hover:ring-indigo-400 transition"
+                                  title="Klik untuk memperbesar foto"
+                                />
                               ) : (
                                 <div className="w-12 h-12 rounded-xl bg-slate-800/80 flex items-center justify-center text-slate-500 text-[10px] text-center p-1">Belum Out</div>
                               )}
@@ -557,14 +576,26 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             <td className="p-4 text-slate-300">{att.employeeName}</td>
                             <td className="p-4">
                               {att.checkInPhotoUrl ? (
-                                <img src={att.checkInPhotoUrl} alt="Check-In" className="w-11 h-11 rounded-xl object-cover border border-emerald-500/40 shadow" title="Foto Check-In" />
+                                <img
+                                  src={att.checkInPhotoUrl}
+                                  alt="Check-In"
+                                  onClick={() => setSelectedPhoto({ url: att.checkInPhotoUrl!, title: 'Selfie Check-In (Masuk)', employeeName: att.employeeName, time: att.checkInTime, date: att.date })}
+                                  className="w-11 h-11 rounded-xl object-cover border border-emerald-500/40 shadow cursor-pointer hover:scale-105 hover:ring-2 hover:ring-emerald-400 transition"
+                                  title="Klik untuk memperbesar foto"
+                                />
                               ) : (
                                 <span className="text-slate-500 text-xs">-</span>
                               )}
                             </td>
                             <td className="p-4">
                               {att.checkOutPhotoUrl ? (
-                                <img src={att.checkOutPhotoUrl} alt="Check-Out" className="w-11 h-11 rounded-xl object-cover border border-indigo-500/40 shadow" title="Foto Check-Out" />
+                                <img
+                                  src={att.checkOutPhotoUrl}
+                                  alt="Check-Out"
+                                  onClick={() => setSelectedPhoto({ url: att.checkOutPhotoUrl!, title: 'Selfie Check-Out (Pulang)', employeeName: att.employeeName, time: att.checkOutTime, date: att.date })}
+                                  className="w-11 h-11 rounded-xl object-cover border border-indigo-500/40 shadow cursor-pointer hover:scale-105 hover:ring-2 hover:ring-indigo-400 transition"
+                                  title="Klik untuk memperbesar foto"
+                                />
                               ) : (
                                 <span className="text-slate-500 text-xs">Belum Check-Out</span>
                               )}
@@ -866,6 +897,38 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Photo Preview Modal */}
+      {selectedPhoto && (
+        <div className="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-4 text-center shadow-2xl relative">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-white">{selectedPhoto.title}</h3>
+              <button
+                onClick={() => setSelectedPhoto(null)}
+                className="w-8 h-8 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-full flex items-center justify-center transition text-sm font-bold"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="text-xs text-indigo-400 font-semibold bg-indigo-500/10 py-1.5 px-3 rounded-xl border border-indigo-500/25">
+              {selectedPhoto.employeeName} • {selectedPhoto.date} {selectedPhoto.time ? `• Pukul ${selectedPhoto.time}` : ''}
+            </div>
+
+            <div className="rounded-2xl overflow-hidden bg-black max-h-[60vh] flex items-center justify-center border border-slate-700 mx-auto">
+              <img src={selectedPhoto.url} alt="Enlarged Selfie" className="w-full h-full object-contain max-h-[55vh]" />
+            </div>
+
+            <button
+              onClick={() => setSelectedPhoto(null)}
+              className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl transition shadow-lg shadow-indigo-600/30"
+            >
+              Tutup
+            </button>
           </div>
         </div>
       )}
