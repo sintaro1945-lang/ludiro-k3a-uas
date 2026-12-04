@@ -45,8 +45,9 @@ export interface LeaveRequest {
   id: string;
   employeeId: string;
   employeeName: string;
-  startDate: string; // DD-MMM-YYYY
-  endDate: string; // DD-MMM-YYYY
+  leaveType: string; // 'Cuti Tahunan' | 'Cuti Sakit' | 'Izin Pribadi' | 'Cuti Melahirkan'
+  startDate: string; // DD/MM/YYYY
+  endDate: string; // DD/MM/YYYY
   reason: string;
   status: 'Pending' | 'Disetujui' | 'Ditolak';
   createdAt: number;

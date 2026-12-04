@@ -583,8 +583,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   leaveRequests.map(leave => (
                     <div key={leave.id} className="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div>
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-3 flex-wrap">
                           <h3 className="text-base font-bold text-white">{leave.employeeName}</h3>
+                          <span className="px-2.5 py-0.5 text-xs font-semibold bg-indigo-500/20 text-indigo-300 rounded-full border border-indigo-500/30">
+                            {leave.leaveType || 'Cuti Tahunan'}
+                          </span>
                           <span className={`px-2.5 py-0.5 text-xs font-medium rounded-full ${
                             leave.status === 'Disetujui' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' :
                             leave.status === 'Ditolak' ? 'bg-red-500/20 text-red-300 border border-red-500/30' :
@@ -593,7 +596,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             {leave.status}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-400 mt-1">
+                        <p className="text-xs text-slate-400 mt-1.5">
                           Periode: <strong className="text-slate-200">{leave.startDate}</strong> s/d <strong className="text-slate-200">{leave.endDate}</strong>
                         </p>
                         <p className="text-sm text-slate-300 mt-2 bg-slate-800/50 p-3 rounded-xl border border-slate-700/40">

@@ -97,6 +97,7 @@ export async function seedDatabaseIfEmpty() {
         id: 'leave-1',
         employeeId: 'emp-2',
         employeeName: 'Siti Rahma',
+        leaveType: 'Cuti Tahunan',
         startDate: '15/12/2026',
         endDate: '17/12/2026',
         reason: 'Acara Keluarga di Luar Kota',

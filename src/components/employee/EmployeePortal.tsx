@@ -36,6 +36,7 @@ export const EmployeePortal: React.FC<EmployeePortalProps> = ({
   const [cameraError, setCameraError] = useState<string | null>(null);
 
   // Leave form state
+  const [leaveType, setLeaveType] = useState('Cuti Tahunan');
   const [startDate, setStartDate] = useState(formatDate(new Date()));
   const [endDate, setEndDate] = useState(formatDate(new Date()));
   const [reason, setReason] = useState('');
@@ -132,6 +133,7 @@ export const EmployeePortal: React.FC<EmployeePortalProps> = ({
       id: leaveId,
       employeeId: currentUser.id,
       employeeName: currentUser.name,
+      leaveType,
       startDate,
       endDate,
       reason,
@@ -323,26 +325,41 @@ export const EmployeePortal: React.FC<EmployeePortalProps> = ({
 
             <form onSubmit={handleLeaveSubmit} className="bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-4">
               <h3 className="text-sm font-bold text-white">Formulir Cuti Baru</h3>
+              
+              <div>
+                <label className="block text-xs font-medium text-slate-300 mb-1">Jenis Cuti / Izin</label>
+                <select
+                  value={leaveType}
+                  onChange={(e) => setLeaveType(e.target.value)}
+                  className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                >
+                  <option value="Cuti Tahunan">Cuti Tahunan</option>
+                  <option value="Cuti Sakit">Cuti Sakit</option>
+                  <option value="Izin Pribadi">Izin Pribadi</option>
+                  <option value="Cuti Melahirkan / Keluarga">Cuti Melahirkan / Keluarga</option>
+                </select>
+              </div>
+
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Tanggal Mulai (DD-MMM-YYYY)</label>
+                  <label className="block text-xs font-medium text-slate-300 mb-1">Tanggal Mulai (DD/MM/YYYY)</label>
                   <input
                     type="text"
                     required
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    placeholder="cth: 15-Dec-2026"
+                    placeholder="cth: 15/12/2026"
                     className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Tanggal Selesai (DD-MMM-YYYY)</label>
+                  <label className="block text-xs font-medium text-slate-300 mb-1">Tanggal Selesai (DD/MM/YYYY)</label>
                   <input
                     type="text"
                     required
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    placeholder="cth: 17-Dec-2026"
+                    placeholder="cth: 17/12/2026"
                     className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
                 </div>
@@ -377,8 +394,13 @@ export const EmployeePortal: React.FC<EmployeePortalProps> = ({
               ) : (
                 userLeaves.map(leave => (
                   <div key={leave.id} className="bg-slate-900 border border-slate-800 p-4 rounded-2xl space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-medium text-white">{leave.startDate} s/d {leave.endDate}</span>
+                    <div className="flex items-center justify-between flex-wrap gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="px-2.5 py-0.5 text-[10px] font-bold bg-indigo-500/20 text-indigo-300 rounded-full border border-indigo-500/30">
+                          {leave.leaveType || 'Cuti Tahunan'}
+                        </span>
+                        <span className="text-xs font-medium text-white">{leave.startDate} s/d {leave.endDate}</span>
+                      </div>
                       <span className={`px-2.5 py-0.5 text-[10px] font-medium rounded-full ${
                         leave.status === 'Disetujui' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' :
                         leave.status === 'Ditolak' ? 'bg-red-500/20 text-red-300 border border-red-500/30' :
@@ -540,20 +562,20 @@ export const EmployeePortal: React.FC<EmployeePortalProps> = ({
 
       {/* Selfie Camera Modal */}
       {showCameraModal && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-4 text-center">
-            <h3 className="text-lg font-bold text-white">
+        <div className="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-3 overflow-y-auto">
+          <div className="bg-slate-900 border border-slate-700 rounded-3xl max-w-sm w-full p-4 space-y-3 text-center my-auto shadow-2xl">
+            <h3 className="text-base font-bold text-white">
               {cameraType === 'checkIn' ? 'Check-In Selfie' : 'Check-Out Selfie'}
             </h3>
-            <p className="text-xs text-slate-400">Posisikan wajah Anda di depan kamera untuk verifikasi kehadiran.</p>
+            <p className="text-[11px] text-slate-400">Posisikan wajah Anda di depan kamera.</p>
 
-            <div className="relative rounded-2xl overflow-hidden bg-black aspect-3/4 flex items-center justify-center border border-slate-700">
+            <div className="relative rounded-2xl overflow-hidden bg-black max-h-[42vh] aspect-3/4 flex items-center justify-center border border-slate-700 mx-auto">
               {!capturedPhoto ? (
                 <>
                   <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-cover" />
                   {cameraError && (
-                    <div className="absolute inset-0 bg-slate-900/90 flex flex-col items-center justify-center p-6 text-center text-xs text-amber-300 gap-3">
-                      <AlertCircle className="w-8 h-8 text-amber-400" />
+                    <div className="absolute inset-0 bg-slate-900/90 flex flex-col items-center justify-center p-4 text-center text-xs text-amber-300 gap-2">
+                      <AlertCircle className="w-6 h-6 text-amber-400" />
                       {cameraError}
                     </div>
                   )}
@@ -563,14 +585,14 @@ export const EmployeePortal: React.FC<EmployeePortalProps> = ({
               )}
             </div>
 
-            <div className="flex gap-3 pt-2">
+            <div className="flex gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={() => {
                   stopCamera();
                   setShowCameraModal(false);
                 }}
-                className="flex-1 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium rounded-xl transition"
+                className="flex-1 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium rounded-xl transition"
               >
                 Batal
               </button>
@@ -579,7 +601,7 @@ export const EmployeePortal: React.FC<EmployeePortalProps> = ({
                 <button
                   type="button"
                   onClick={captureSelfie}
-                  className="flex-1 py-3 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl transition shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2"
+                  className="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl transition shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-1.5"
                 >
                   <Camera className="w-4 h-4" /> Ambil Foto
                 </button>
@@ -587,9 +609,9 @@ export const EmployeePortal: React.FC<EmployeePortalProps> = ({
                 <button
                   type="button"
                   onClick={handleConfirmAttendance}
-                  className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl transition shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2"
+                  className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl transition shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-1.5"
                 >
-                  <CheckCircle2 className="w-4 h-4" /> Konfirmasi Presensi
+                  <CheckCircle2 className="w-4 h-4" /> Konfirmasi
                 </button>
               )}
             </div>
