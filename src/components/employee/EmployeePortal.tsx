@@ -79,12 +79,12 @@ export const EmployeePortal: React.FC<EmployeePortalProps> = ({
   const captureSelfie = () => {
     if (videoRef.current && isCameraActive) {
       const canvas = document.createElement('canvas');
-      canvas.width = videoRef.current.videoWidth || 640;
-      canvas.height = videoRef.current.videoHeight || 480;
+      canvas.width = 320;
+      canvas.height = 240;
       const ctx = canvas.getContext('2d');
       if (ctx) {
         ctx.drawImage(videoRef.current, 0, 0, canvas.width, canvas.height);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
         setCapturedPhoto(dataUrl);
         stopCamera();
         return;
@@ -98,9 +98,10 @@ export const EmployeePortal: React.FC<EmployeePortalProps> = ({
   const handleConfirmAttendance = async () => {
     const photoUrl = capturedPhoto || currentUser.avatar;
     const nowTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    const todayStrForId = todayStr.replace(/\//g, '-');
 
     if (cameraType === 'checkIn') {
-      const attId = `att-${currentUser.id}-${todayStr}`;
+      const attId = `att-${currentUser.id}-${todayStrForId}`;
       const newAtt: Attendance = {
         id: attId,
         employeeId: currentUser.id,
@@ -112,14 +113,22 @@ export const EmployeePortal: React.FC<EmployeePortalProps> = ({
         dailySalary: currentUser.baseDailySalary || 100000,
         createdAt: Date.now()
       };
-      await setDoc(doc(db, 'attendances', attId), newAtt);
+      try {
+        await setDoc(doc(db, 'attendances', attId), newAtt);
+      } catch (err) {
+        console.error('Error saving attendance:', err);
+      }
     } else if (todayAttendance) {
       const updatedAtt: Attendance = {
         ...todayAttendance,
         checkOutTime: nowTime,
         checkOutPhotoUrl: photoUrl
       };
-      await setDoc(doc(db, 'attendances', todayAttendance.id), updatedAtt);
+      try {
+        await setDoc(doc(db, 'attendances', todayAttendance.id), updatedAtt);
+      } catch (err) {
+        console.error('Error updating attendance:', err);
+      }
     }
 
     setShowCameraModal(false);
